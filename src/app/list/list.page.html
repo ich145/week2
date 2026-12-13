@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>list</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">list</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div id="container">
+    <ion-list *ngFor="let book of books">
+      <ion-item>
+        <ion-label><h1>{{ book.title }}</h1></ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>Author: {{ book.author }} </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>Discount: {{ book.discount }}% </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label><del>Price: ${{ book.price }}</del></ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>Price: ${{ book.price }}</ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ion-list lines="full">
+      <ion-item>
+        <ion-input (keyup)="checkValid()" labelPlacement="floating" label="Input code: " [(ngModel)]="couponCode"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-text [ngStyle]="{'color' : textColor }">
+          Coupon code {{couponCode}} is {{strValid}} you get {{discount}}% discount
+        </ion-text>
+      </ion-item>
+      <ion-item>
+        <ion-img *ngIf="strValid=='Valid'" src="https://www.animatedimages.org/data/media/1103/animated-congratulation-image-0092.gif"></ion-img>
+      </ion-item>
+
+      <ion-item>
+        <ion-text>
+          Product List per {{ today_ind() }}
+        </ion-text>
+        <ion-button size="small" (click)="goYesterday()" [disabled]="is5daysago">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item>
+        <ion-text>
+          Product Name <b>{{product.productName}}</b>
+        </ion-text>
+      </ion-item>
+      <ion-item>
+        <ion-text>
+          Product Price <b>Rp {{product.productPrice}}</b>
+        </ion-text>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

@@ -1,0 +1,103 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Live location</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Live location</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Share your location</ion-card-title>
+      <ion-card-subtitle>
+        Sharing only starts when you choose Start sharing.
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="createShareToken()"
+        [disabled]="isSharing"
+      >
+        Create sharing key
+      </ion-button>
+      <ion-item *ngIf="shareToken">
+        <ion-label class="ion-text-wrap">
+          <strong>Private key — share only with your friend</strong>
+          <code>{{ shareToken }}</code>
+        </ion-label>
+      </ion-item>
+      <ion-button
+        expand="block"
+        (click)="startSharing()"
+        [disabled]="isSharing"
+      >
+        Start sharing
+      </ion-button>
+      <ion-button
+        expand="block"
+        color="danger"
+        (click)="stopSharing()"
+        [disabled]="!isSharing"
+      >
+        Stop sharing
+      </ion-button>
+      <p *ngIf="shareStatus" role="status">{{ shareStatus }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Follow a friend</ion-card-title>
+      <ion-card-subtitle>
+        Ask them to start sharing and send you their private key.
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          label="Friend's sharing key"
+          labelPlacement="stacked"
+          type="password"
+          autocomplete="off"
+          [(ngModel)]="friendToken"
+          [disabled]="isTracking"
+        ></ion-input>
+      </ion-item>
+      <ion-button
+        expand="block"
+        (click)="startTracking()"
+        [disabled]="isTracking"
+      >
+        Follow friend
+      </ion-button>
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="stopTracking()"
+        [disabled]="!isTracking"
+      >
+        Stop following
+      </ion-button>
+      <div *ngIf="friendLocation">
+        <p>Latitude: {{ friendLocation.latitude }}</p>
+        <p>Longitude: {{ friendLocation.longitude }}</p>
+        <p>Last update: {{ friendLocation.updatedAt | date: 'medium' }}</p>
+        <p *ngIf="isLocationStale" role="status">
+          This location may be out of date.
+        </p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-text color="danger" *ngIf="errorMessage">
+    <p class="ion-padding" role="alert">{{ errorMessage }}</p>
+  </ion-text>
+  <div id="map" role="img" aria-label="Map showing the friend's shared location"></div>
+</ion-content>

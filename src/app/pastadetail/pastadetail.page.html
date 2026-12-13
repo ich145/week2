@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>pastadetail</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="solid" color="secondary" routerLink="/editpasta/{{pasta.id}}">
+        <ion-icon name="pencil-outline"></ion-icon>
+      </ion-button>
+      </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button fill="solid" color="danger" (click)="deletepasta(pasta.id)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <img [src]="pasta.url" />
+    <ion-card-header>
+      <ion-card-title>{{ pasta.name }}</ion-card-title>
+      <ion-card-subtitle>Rp. {{pasta.price}}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content
+      >{{pasta.description}}
+
+      <ion-label>Pasta Recipe Instruction:</ion-label>
+      <ol>
+        <li *ngFor="let ins of pasta.instructions">{{ins.instruction}}</li>
+      </ol>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Add new Instruction</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          type="number"
+          label="Step No."
+          labelPlacement="stacked"
+          [(ngModel)]="newStep">
+        </ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Instruction"
+          labelPlacement="stacked"
+          [(ngModel)]="newInstruction">
+        </ion-input>
+      </ion-item>
+      <ion-button (click)="addInstruction()">Add</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
